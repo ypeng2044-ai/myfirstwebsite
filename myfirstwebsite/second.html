@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>❤️</title>
+
+    <style>
+        body {
+            text-align: center;
+            margin-top: 100px;
+            font-family: Arial, sans-serif;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #fool {
+            color: red;
+            font-size: 50px;
+        }
+
+        #pic {
+            margin-top: 20px;
+        }
+
+        #final {
+            display: none;
+            font-size: 30px;
+        }
+
+        #heart {
+            font-size: 70px;
+            color: red;
+            display: inline-block;
+            margin-top: 20px;
+            cursor: pointer;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 第一阶段 -->
+<p id="wait">Wait for it...</p>
+
+<!-- 第二阶段 -->
+<div id="stage2" class="hidden">
+    <div id="fool">YOU ARE A FOOOOOOOL</div>
+    <img id="pic" src="funny.jpg" width="400">
+</div>
+
+<!-- 第三阶段 -->
+<div id="final">
+    <p id="typeText"></p>
+    <span id="heart">❤️</span>
+</div>
+
+<script>
+    // 时间控制
+    setTimeout(() => {
+        document.getElementById("wait").style.display = "none";
+        document.getElementById("stage2").style.display = "block";
+    }, 3000);
+
+    setTimeout(() => {
+        document.getElementById("stage2").style.display = "none";
+    }, 7000);
+
+    setTimeout(() => {
+        document.getElementById("final").style.display = "block";
+        typeWriter();
+    }, 8000);
+
+    // 打字机效果
+    const text = "just kidding, I always love you.";
+    let index = 0;
+
+    function typeWriter() {
+        if (index < text.length) {
+            document.getElementById("typeText").innerHTML += text.charAt(index);
+            index++;
+            setTimeout(typeWriter, 100);
+        }
+    }
+
+    // 点击爱心的隐藏情话
+    document.getElementById("heart").onclick = function () {
+        alert("❤️ You are my favorite person in the whole world.");
+    };
+</script>
+
+</body>
+</html>
